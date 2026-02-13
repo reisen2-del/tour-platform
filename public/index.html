@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа Peopletravel</title>
+    <link rel="icon" type="image/png" href="/logo.png"> <!-- иконка вкладки -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <img src="/logo.png" alt="Логотип" style="height: 32px; vertical-align: middle;">
+                Peopletravel
+            </h1>
+            <p>Профессиональное управление турами</p>
+        </header>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <h2>Управление турами</h2>
+            <p>Добавляйте, редактируйте и управляйте туристическими турами</p>
+
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label>🔍 Поиск по названию</label>
+                    <input type="text" placeholder="Введите код или название" id="searchInput">
+                </div>
+
+                <div class="filter-group">
+                    <label>🗣️ Язык тура</label>
+                    <select id="languageSelect">
+                        <option>Все языки</option>
+                        <option>RU - Русский</option>
+                        <option>EN - Английский</option>
+                        <option>DE - Немецкий</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>📅 Дата с</label>
+                    <input type="date" id="dateFrom">
+                </div>
+
+                <div class="filter-group">
+                    <label>📅 Дата по</label>
+                    <input type="date" id="dateTo">
+                </div>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="btn btn-success" id="addTourBtn">
+                    ➕ Добавить тур
+                </button>
+                <button class="btn btn-secondary">
+                    ⚙️ Настройки таблицы
+                </button>
+                <button class="btn btn-primary" id="applyBtn">
+                    Применить
+                </button>
+                <button class="btn btn-light" id="resetBtn">
+                    Сбросить
+                </button>
+            </div>
+        </div>
+
+        <!-- Таблица заездов -->
+        <div class="table-section">
+            <div class="table-header">
+                <h2>📋 График заездов</h2>
+                <div class="table-controls">
+                    <button class="btn btn-success" id="addDepartureBtn">
+                        ➕ Добавить новый тур
+                    </button>
+                    <button class="btn btn-primary" id="exportBtn">
+                        📤 Экспорт
+                    </button>
+                    <button class="btn btn-danger" id="clearBtn">
+                        🗑️ Очистить всё
+                    </button>
+                </div>
+            </div>
+
+            <!-- Десктопная таблица (видна на компьютере) -->
+            <div class="desktop-view">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Код тура</th>
+                                <th>Дата начала</th>
+                                <th>Дата окончания</th>
+                                <th>Гид</th>
+                                <th>Язык</th>
+                                <th>Туристов</th>
+                                <th>Номера</th>
+                                <th>DBL</th>
+                                <th>SGL</th>
+                                <th>TWIN</th>
+                                <th>TRPL</th>
+                                <th>DSU</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Сюда вставляются строки через JavaScript -->
+                            <tr class="empty-row">
+                                <td colspan="13">Нет данных. Добавьте первый тур!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Мобильные карточки (видны на телефоне) -->
+            <div class="mobile-view">
+                <div id="mobileCards">
+                    <!-- Сюда вставляются карточки через JavaScript -->
+                    <div class="mobile-card empty-card">
+                        📱 Нет данных. Добавьте первый тур!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="stats">
+                <div class="stat-item">
+                    <strong>Всего записей:</strong>
+                    <span id="totalRecords">0</span>
+                </div>
+                <div class="stat-item">
+                    <strong>Выбрано:</strong>
+                    <span id="selectedCount">0</span> |
+                    <strong>Всего:</strong>
+                    <span id="totalCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Статус бар -->
+        <div class="status-bar">
+            <div class="time" id="currentTime">
+                🕒 Готово 00:00:00
+            </div>
+        </div>
+
+        <!-- Модальное окно для добавления тура -->
+        <div id="tourModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>➕ Добавить новый тур</h3>
+                    <button class="close-btn" id="closeModal">✕</button>
+                </div>
+
+                <form id="tourForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Код тура *</label>
+                            <input type="text" name="code" placeholder="TUR-001" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Дата начала *</label>
+                            <input type="date" name="start_date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Дата окончания</label>
+                            <input type="date" name="end_date">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Гид</label>
+                            <input type="text" name="guide" placeholder="Иванов И.И.">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Язык *</label>
+                            <select name="language" required>
+                                <option value="RU">Русский</option>
+                                <option value="EN">Английский</option>
+                                <option value="DE">Немецкий</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Количество туристов</label>
+                            <input type="number" name="tourists" placeholder="12" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>DBL (2 кровати)</label>
+                            <input type="number" name="dbl" placeholder="4" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>SGL (1 кровать)</label>
+                            <input type="number" name="sgl" placeholder="1" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>TWIN (2 отдельные)</label>
+                            <input type="number" name="twin" placeholder="1" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>TRPL (3 кровати)</label>
+                            <input type="number" name="trpl" placeholder="0" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-light" id="cancelBtn">
+                            Отмена
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            💾 Сохранить тур
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Сначала Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- Потом ваш скрипт -->
+    <script src="script.js"></script>
+</body>
+
+</html>
